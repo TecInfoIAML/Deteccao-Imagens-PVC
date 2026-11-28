@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detecção de Objetos · Azure Custom Vision</title>
+  <link rel="stylesheet" href="deteccao.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◎</span>
+      <div>
+        <h1>Detecção de Objetos</h1>
+        <p>Use o modelo que você treinou no Azure Custom Vision</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- COLUNA ESQUERDA -->
+    <section class="column">
+      <div class="card">
+        <h2><span class="step">1</span> Conexão com o Custom Vision</h2>
+
+        <label for="endpoint">Endpoint (recurso de Prediction)</label>
+        <input id="endpoint" type="url" placeholder="https://meu-recurso-prediction.cognitiveservices.azure.com" autocomplete="off" />
+
+        <label for="key">Prediction Key (chave)</label>
+        <div class="input-group">
+          <input id="key" type="password" placeholder="Cole sua chave aqui" autocomplete="off" />
+          <button type="button" id="toggleKey" class="ghost" title="Mostrar/ocultar chave">👁</button>
+        </div>
+
+        <div class="two-cols">
+          <div>
+            <label for="projectId">Project ID</label>
+            <input id="projectId" type="text" placeholder="xxxxxxxx-xxxx-xxxx-..." autocomplete="off" />
+          </div>
+          <div>
+            <label for="iteration">Nome da iteração publicada</label>
+            <input id="iteration" type="text" placeholder="Iteration1" autocomplete="off" />
+          </div>
+        </div>
+
+        <details class="advanced">
+          <summary>Opções avançadas (proxy para CORS)</summary>
+          <label for="proxy">URL do proxy (opcional)</label>
+          <input id="proxy" type="url" placeholder="https://meu-proxy.seu-usuario.workers.dev" autocomplete="off" />
+          <p class="hint">Use somente se o console (F12) mostrar “blocked by CORS policy”.</p>
+        </details>
+
+        <p class="hint">🔒 A chave fica apenas na memória do navegador e é enviada somente ao endpoint informado.</p>
+      </div>
+
+      <div class="card">
+        <h2><span class="step">2</span> Imagem</h2>
+
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="upload">Enviar arquivo</button>
+          <button type="button" class="tab" data-tab="url">URL da imagem</button>
+        </div>
+
+        <div id="tab-upload" class="tab-panel">
+          <div id="dropzone" class="dropzone" tabindex="0">
+            <div class="dz-icon">⬆</div>
+            <p><strong>Arraste uma imagem</strong> ou clique para escolher</p>
+            <small>JPG, PNG, BMP · até 4 MB</small>
+            <input id="file" type="file" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <div id="tab-url" class="tab-panel hidden">
+          <label for="imageUrl">Endereço da imagem (acessível publicamente)</label>
+          <div class="input-group">
+            <input id="imageUrl" type="url" placeholder="https://exemplo.com/foto.jpg" />
+            <button type="button" id="loadUrl" class="ghost">Carregar</button>
+          </div>
+        </div>
+
+        <button type="button" id="analyze" class="primary" disabled>Detectar objetos</button>
+      </div>
+    </section>
+
+    <!-- COLUNA DIREITA -->
+    <section class="column">
+      <div class="card results">
+        <h2><span class="step">3</span> Resultado</h2>
+
+        <div id="status" class="status idle">Preencha a conexão, escolha uma imagem e clique em “Detectar objetos”.</div>
+
+        <div id="previewWrap" class="preview hidden">
+          <div class="img-stage">
+            <img id="preview" alt="Imagem com objetos detectados" />
+            <div id="boxes" class="boxes"></div>
+          </div>
+        </div>
+
+        <div id="output" class="hidden">
+          <div class="block">
+            <label for="threshold" class="thr-label">
+              Confiança mínima: <strong id="thrValue">50%</strong>
+            </label>
+            <input id="threshold" type="range" min="0" max="100" value="50" step="1" />
+          </div>
+
+          <div class="block">
+            <h3>Resumo</h3>
+            <div id="summary" class="chips"></div>
+          </div>
+
+          <div class="block">
+            <h3>Objetos detectados</h3>
+            <ul id="list" class="bars"></ul>
+          </div>
+
+          <details class="block">
+            <summary>Ver resposta JSON bruta</summary>
+            <pre id="raw"></pre>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Projeto educacional · Interface estática (HTML, CSS e JS) · Pode ser publicada no GitHub Pages</small>
+  </footer>
+
+  <script src="deteccao.js"></script>
+</body>
+</html>
